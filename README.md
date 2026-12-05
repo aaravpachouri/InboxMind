@@ -1,6 +1,6 @@
-# InboxMind — reliability update
+# InboxMind
 
-This package combines the available Gmail AI Agent Python backend with the latest InboxMind inbox-first frontend source available in the project library. The focus of this update is background sync pagination, business-specific classification, and conservative offline reply drafts.
+InboxMind is an inbox-first email assistant: a Python (FastAPI) backend with Gmail integration and background sync, plus a React + TypeScript dashboard. It focuses on reliable background sync pagination, business-specific classification, and conservative offline reply drafts. Background sync is read-only, and sending and trashing stay gated behind explicit confirmation.
 
 ## Project layout
 
