@@ -97,7 +97,7 @@ class HostedGmail:
         result = service.users().messages().list(**kwargs).execute()
         items = []
         for item in result.get("messages", []) or []:
-            message = service.users().messages().get(userId="me", id=item["id"], format="full").execute()
+            message = service.users().messages().get(userId="me", id=item["id"], format="metadata").execute()
             items.append(parse_gmail_message(message))
         return {"items": items, "total_estimate": result.get("resultSizeEstimate", len(items)),
                 "next_page_token": result.get("nextPageToken"), "source": "gmail"}
