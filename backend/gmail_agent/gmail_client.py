@@ -145,7 +145,7 @@ class GmailClient:
         service = self._service()
         result = service.users().messages().list(**kwargs).execute()
         ids = result.get("messages", []) or []
-        items = [self._get_email_with_service(service, item["id"]) for item in ids if item.get("id")]
+        items = [parse_message(service.users().messages().get(userId="me", id=item["id"], format="metadata").execute()) for item in ids if item.get("id")]
         return {"items": items, "total_estimate": result.get("resultSizeEstimate", len(items)), "next_page_token": result.get("nextPageToken")}
 
     @staticmethod
