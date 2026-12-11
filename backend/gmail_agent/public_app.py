@@ -753,7 +753,7 @@ def revoke_apps_script_bridge(
 
 @app.get("/api/v1/emails")
 @app.get("/api/v1/gmail/emails")
-async def list_emails(
+def list_emails(
     limit: int = Query(default=25, ge=1, le=100),
     query: str = Query(default="in:inbox", max_length=500),
     page_token: str | None = Query(default=None, max_length=500),
